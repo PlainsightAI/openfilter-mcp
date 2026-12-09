@@ -28,6 +28,10 @@ rename the `[Unreleased]` heading to the new `## vX.Y.Z` and bump
 
 ### Changed
 
+- **Gateway backend logs record the client's TLS version and cipher.** The GCPBackendPolicy now sets
+  `optionalMode: CUSTOM` with `tls.protocol` and `tls.cipher`, so the load balancer's request logs
+  show which clients still negotiate TLS 1.2 before deciding whether to require TLS 1.3.
+
 - **CI runner pinned to `ubuntu-26.04`, and `playwright` floor raised to `>=1.61.0`** (relock lands
   1.64.1). `ubuntu-latest` rolled to 26.04 and the locked Playwright 1.60.0 does not know that
   platform, so `playwright install --with-deps chromium` failed outright on every PR while `main`

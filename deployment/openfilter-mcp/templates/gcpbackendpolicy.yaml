@@ -59,4 +59,10 @@ spec:
     # no policy touches it.
     logging:
       enabled: true
+      # Record the TLS version and cipher each client negotiated, to measure
+      # who still depends on TLS 1.2 before requiring TLS 1.3.
+      optionalMode: CUSTOM
+      optionalFields:
+        - tls.protocol
+        - tls.cipher
 {{- end }}
